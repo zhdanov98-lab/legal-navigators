@@ -52,6 +52,13 @@ export default function HomePage() {
           <HeroCorners />
           <div>
             <p className="discount-note">Новогодняя скидка</p>
+            <div className="hero-gift">
+              <strong>🎁 Отличный новогодний подарок коллеге-юристу</strong>
+              <span>
+                Покупка в подарок разрешена{" "}
+                <a href={withBasePath("/offer/#sec-5")}>п. 5.5 оферты</a>
+              </span>
+            </div>
             <h1>{SITE.title}</h1>
             <p className="hero-stat">
               более <strong className="page-figure">26 000</strong> страниц

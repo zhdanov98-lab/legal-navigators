@@ -765,3 +765,36 @@ button, a.btn { font: inherit; }
   .legal-doc p { text-align: left; }
   .brand span { display: none; }
 }
+
+.hero .hero-gift {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 18px;
+  padding: 11px 16px;
+  border: 1px solid #f0c14d;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8d875 0%, #e8b544 100%);
+  color: #241a08;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+.hero .hero-gift strong {
+  font-size: 1.08rem;
+  line-height: 1.35;
+  font-weight: 800;
+  color: #9d102e;
+}
+.hero .hero-gift span {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #30240e;
+}
+.hero .hero-gift a {
+  color: #30240e;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
