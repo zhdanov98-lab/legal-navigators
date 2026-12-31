@@ -1,0 +1,23 @@
+{
+  "name": "legal-navigators",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Публичная витрина авторских юридических справочников-навигаторов (PDF) А. Ю. Жданова",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && touch out/.nojekyll && cp out/offer/index.html out/offer.html && cp out/privacy/index.html out/privacy.html",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}
