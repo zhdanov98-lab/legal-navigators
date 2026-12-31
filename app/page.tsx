@@ -53,7 +53,7 @@ export default function HomePage() {
           <div>
             <p className="discount-note">Новогодняя скидка</p>
             <div className="hero-gift">
-              <strong>🎁 Отличный новогодний подарок коллеге-юристу</strong>
+              <strong>🎁 Отличный новогодний подарок юристу</strong>
               <span>
                 Покупка в подарок разрешена{" "}
                 <a href={withBasePath("/offer/#sec-5")}>п. 5.5 оферты</a>
