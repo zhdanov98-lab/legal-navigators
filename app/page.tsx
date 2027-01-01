@@ -3,9 +3,18 @@ import { CoverPreview } from "../components/CoverPreview";
 import { DiscountSprig, HeaderGarland, HeroCorners } from "../components/FestiveDecor";
 import { PriceTag } from "../components/PriceTag";
 import { SampleButton } from "../components/SampleButton";
-import { BOOKS, BUNDLES, formatPages, formatPrice, type BookGroup } from "../lib/catalog";
-import { SELLER, SITE, TELEGRAM_BOT_URL, telegramBotHref, telegramBotLabel } from "../lib/config";
-import { withBasePath } from "../lib/config";
+import {
+  BASE9_PAGES,
+  BOOKS,
+  BUNDLES,
+  TOTAL_BOOKS_COUNT,
+  TOTAL_PAGES,
+  TOTAL_PAGES_ROUNDED_DOWN,
+  formatPages,
+  formatPrice,
+  type BookGroup,
+} from "../lib/catalog";
+import { SELLER, SITE, TELEGRAM_BOT_URL, telegramBotHref, telegramBotLabel, withBasePath } from "../lib/config";
 
 function BookGrid({ group }: { group: BookGroup }) {
   return (
@@ -24,6 +33,9 @@ function BookGrid({ group }: { group: BookGroup }) {
             {book.number}. {book.title}
           </h3>
           <p>{book.description}</p>
+          <p className="legal-near">
+            <strong>🎁 {book.bonus}</strong>
+          </p>
           <div className="card-actions">
             <SampleButton
               bookId={book.id}
@@ -44,6 +56,10 @@ function BookGrid({ group }: { group: BookGroup }) {
 }
 
 export default function HomePage() {
+  const totalPagesRounded = TOTAL_PAGES_ROUNDED_DOWN.toLocaleString("ru-RU");
+  const totalPagesExact = TOTAL_PAGES.toLocaleString("ru-RU");
+  const base9PagesExact = BASE9_PAGES.toLocaleString("ru-RU");
+
   return (
     <main>
       <HeaderGarland />
@@ -51,7 +67,7 @@ export default function HomePage() {
         <div className="wrap hero-card">
           <HeroCorners />
           <div>
-            <p className="discount-note">Новогодняя скидка</p>
+            <p className="discount-note">Новогодняя скидка −30% от средней цены по рынку</p>
             <div className="hero-gift">
               <strong>🎁 Отличный новогодний подарок юристу</strong>
               <span>
@@ -61,17 +77,19 @@ export default function HomePage() {
             </div>
             <h1>{SITE.title}</h1>
             <p className="hero-stat">
-              более <strong className="page-figure">26 000</strong> страниц
+              более <strong className="page-figure">{totalPagesRounded}</strong> страниц
             </p>
             <p>
-              авторские электронные правовые навигаторы А. Ю. Жданова (ст. 1260 ГК РФ,
-              9 составных произведений собственного создания, актуальность 2026–2027,
-              более <strong className="page-figure page-figure-inline">26 000</strong> страниц)
+              авторские электронные правовые навигаторы А. Ю. Жданова (ст. 1260 ГК РФ,{" "}
+              {TOTAL_BOOKS_COUNT} основных составных произведений собственного создания,
+              актуальность по состоянию на 01.01.2027, ровно{" "}
+              <strong className="page-figure page-figure-inline">{totalPagesExact}</strong>{" "}
+              страниц + 4 бесплатные прикладные памятки в подарок)
             </p>
             <div className="hero-actions">
               <BuyLink>Перейти в Telegram-бот</BuyLink>
               <a className="btn btn-ghost" href="#catalog">
-                Смотреть каталог
+                Смотреть каталог ({TOTAL_BOOKS_COUNT} книг)
               </a>
             </div>
           </div>
@@ -91,7 +109,7 @@ export default function HomePage() {
                 </a>
                 ), через Robokassa.
               </li>
-              <li>После оплаты ссылка на приобретенный PDF приходит в Telegram.</li>
+              <li>После оплаты ссылка на приобретённый PDF и бонусы приходят в Telegram.</li>
             </ol>
           </aside>
         </div>
@@ -102,7 +120,10 @@ export default function HomePage() {
           <div className="guiding-notice">
             <h2 id="guiding-title">Руководящие правовые позиции для судов с 04.09.2026</h2>
             <p>
-              С 04.09.2026 правовые позиции Верховного Суда РФ, Конституционного Суда РФ и Высшего Арбитражного Суда РФ, включённые в эти сборники, носят для судов руководящий характер (Федеральный конституционный закон от 04.08.2026 № 3-ФКЗ).
+              С 04.09.2026 правовые позиции Верховного Суда РФ и сохранившие силу разъяснения
+              Высшего Арбитражного Суда РФ носят для судов руководящий характер (Федеральный
+              конституционный закон от 04.08.2026 № 3-ФКЗ), а правовые позиции Конституционного
+              Суда РФ обязательны для всех судов.
             </p>
           </div>
         </div>
@@ -111,7 +132,7 @@ export default function HomePage() {
       <section className="section value-section" id="why">
         <div className="wrap">
           <h2>Почему эти справочники необходимы в судебной работе</h2>
-          <p className="lead value-lead">
+          <p className="lead">
             Федеральный конституционный закон от 04.08.2026 № 3-ФКЗ (вступил в силу 4 сентября 2026 года)
             в части 4 статьи 19 Федерального конституционного закона «О судебной системе РФ» и в части 3 статьи 5 Федерального конституционного закона «О Верховном Суде РФ»
             закрепил руководящий характер разъяснений Пленума Верховного Суда РФ и контроль Пленума за тем, как
@@ -138,8 +159,46 @@ export default function HomePage() {
           <p className="value-takeaway">
             В этой коллекции собраны правовые позиции из всех трёх источников закона (а также полный
             навигатор по действующим постановлениям Конституционного Суда РФ). Только действующие акты – ничего лишнего
-            и устаревшего. Более полного собрания в России не существует.
+            и устаревшего. Актуальность новых тематических сборников и бонусов – по состоянию на 01.01.2027.
           </p>
+        </div>
+      </section>
+
+      <section className="section" id="bonuses">
+        <div className="wrap">
+          <h2>🎁 Бесплатные бонусы к каждой покупке (актуальность на 01.01.2027)</h2>
+          <p className="lead">
+            Маленькие прикладные памятки не продаются отдельно – они идут бесплатным подарком к своим основным книгам, вместе с шаблонами документов, шпаргалками в суд и доступом в канал обновлений.
+          </p>
+          <div className="value-grid">
+            <article className="value-card">
+              <b>3 / 12 мес.</b>
+              <h3>Канал обновлений и мини-гайд по 3-ФКЗ</h3>
+              <p>
+                К каждой из {TOTAL_BOOKS_COUNT} книг – 3 месяца бесплатного доступа в закрытый
+                Telegram-канал «Правовые навигаторы – Обновления» (к комплектам – 12 месяцев)
+                и универсальный мини-гайд по 3-ФКЗ с готовыми абзацами для исков и жалоб.
+              </p>
+            </article>
+            <article className="value-card">
+              <b>4 памятки</b>
+              <h3>Прикладные памятки в подарок к книгам № 13–15</h3>
+              <p>
+                К «Банкротству» – Памятка для граждан по банкротству физлиц (25 стр.);
+                к «Налогам» – Прикладная памятка «Налоговые споры и проверки» (20 стр.);
+                к «Исполнительному производству» – сразу 2 памятки: для взыскателя (14 стр.) и для должника (12 стр.).
+              </p>
+            </article>
+            <article className="value-card">
+              <b>.docx + PDF</b>
+              <h3>Шаблоны документов и шпаргалки в суд</h3>
+              <p>
+                К каждому из 5 тематических направлений (Недвижимость, ГПК и АПК, Банкротство,
+                Налоги, Исполнительное производство) – одностраничная PDF-шпаргалка в судебное
+                заседание (сроки, подсудность, госпошлины на 01.01.2027) и пакет из 5–6 готовых шаблонов .docx.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -171,7 +230,7 @@ export default function HomePage() {
             </article>
             <article className="step">
               <b>Шаг 4</b>
-              <p>После оплаты ссылка на приобретенный PDF приходит в Telegram.</p>
+              <p>После оплаты ссылка на приобретённый PDF и все бонусы приходят в Telegram.</p>
             </article>
           </div>
         </div>
@@ -179,24 +238,26 @@ export default function HomePage() {
 
       <section className="section" id="catalog">
         <div className="wrap">
-          <h2>Каталог справочников-навигаторов</h2>
+          <h2>Каталог справочников-навигаторов ({TOTAL_BOOKS_COUNT} основных книг)</h2>
           <div className="discount-heading">
-            <p className="discount-note catalog-note">Новогодняя скидка</p>
+            <p className="discount-note catalog-note">Новогодняя скидка −30% от средней цены конкурентов</p>
             <DiscountSprig />
           </div>
           <p className="lead">
-            Девять составных произведений собственного создания. Каждый файл — авторский
-            электронный правовой навигатор в формате PDF с актуальностью 2026–2027.
+            {TOTAL_BOOKS_COUNT} основных составных произведений собственного создания общим объёмом{" "}
+            {totalPagesExact} страниц (9 базовых сборников судебной практики и 6 тематических навигаторов на 01.01.2027).
+            Каждый файл – авторский электронный правовой навигатор в формате PDF.
           </p>
-          <h3 className="group-title">Компактные справочники</h3>
+          <h3 className="group-title">Компактные базовые справочники</h3>
           <BookGrid group="compact" />
-          <h3 className="group-title">Крупные справочники</h3>
+          <h3 className="group-title">Крупные базовые справочники</h3>
           <BookGrid group="large" />
-          <h3 className="group-title">Тематические навигаторы</h3>
+          <h3 className="group-title">Тематические навигаторы (актуальность на 01.01.2027)</h3>
           <p className="lead">
-            Тематические справочники: № 10 по спорам о недвижимости, жилье и земле, № 11 по Гражданскому
-            процессуальному кодексу РФ и № 12 по Арбитражному процессуальному кодексу РФ с постатейными
-            разъяснениями. Они продаются отдельно и не входят в комплекты из девяти базовых справочников.
+            Шесть тематических справочников: № 10 Недвижимость, жильё и земля; № 11 ГПК РФ и № 12 АПК РФ
+            с постатейными разъяснениями; № 13 Банкротство и субсидиарная ответственность; № 14 Налоги;
+            № 15 Исполнительное производство. К каждому приложены бесплатные бонусы (памятки, шаблоны .docx,
+            шпаргалки в суд, мини-гайд по 3-ФКЗ и 3 месяца обновлений).
           </p>
           <BookGrid group="thematic" />
         </div>
@@ -206,11 +267,11 @@ export default function HomePage() {
         <div className="wrap">
           <h2>Комплекты</h2>
           <div className="discount-heading">
-            <p className="discount-note catalog-note">Новогодняя скидка</p>
+            <p className="discount-note catalog-note">Новогодняя скидка + 12 месяцев канала обновлений</p>
             <DiscountSprig />
           </div>
           <p className="lead">
-            Мини-наборы, конструктор и полный комплект оформляются в том же Telegram-боте.
+            Мини-наборы, конструктор и полный базовый комплект оформляются в том же Telegram-боте.
             НДС не облагается: применяется НПД.
           </p>
           <div className="bundles">
@@ -224,8 +285,8 @@ export default function HomePage() {
                   <span>
                     {bundle.id === "full" ? (
                       <>
-                        все 9 справочников, более{" "}
-                        <strong className="page-figure page-figure-card">26 000</strong> страниц
+                        все 9 базовых справочников,{" "}
+                        <strong className="page-figure page-figure-card">{base9PagesExact}</strong> стр. + 12 мес. обновлений
                       </>
                     ) : (
                       bundle.detail
@@ -258,7 +319,7 @@ export default function HomePage() {
             <ul>
               <li>Онлайн-оплата проходит через Robokassa: банковские карты МИР, Visa, Mastercard и СБП.</li>
               <li>После оплаты на email автоматически направляется чек НПД от ФНС России.</li>
-              <li>Сразу после подтверждения платежа Telegram-бот выдаёт ссылку на PDF.</li>
+              <li>Сразу после подтверждения платежа Telegram-бот выдаёт ссылку на PDF и все бонусы.</li>
               <li>Реквизиты банковских карт продавец не получает и не хранит.</li>
               <li>
                 Оплата означает акцепт <a href={withBasePath("/offer/")}>Публичной оферты</a>. Обработка
@@ -277,7 +338,7 @@ export default function HomePage() {
                 <a href={`mailto:${SELLER.email}`}>{SELLER.email}</a> с Telegram ID,
                 датой оплаты и чеком НПД.
               </li>
-              <li>Срок рассмотрения — до 10 календарных дней. Подробный порядок изложен в оферте.</li>
+              <li>Срок рассмотрения – до 10 календарных дней. Подробный порядок изложен в оферте.</li>
             </ul>
           </article>
         </div>
