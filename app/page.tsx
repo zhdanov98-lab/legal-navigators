@@ -3,11 +3,11 @@ import { CoverPreview } from "../components/CoverPreview";
 import { DiscountSprig, HeaderGarland, HeroCorners } from "../components/FestiveDecor";
 import { PriceTag } from "../components/PriceTag";
 import { SampleButton } from "../components/SampleButton";
-import { BOOKS, BUNDLES, formatPages, formatPrice } from "../lib/catalog";
+import { BOOKS, BUNDLES, formatPages, formatPrice, type BookGroup } from "../lib/catalog";
 import { SELLER, SITE, TELEGRAM_BOT_URL, telegramBotHref, telegramBotLabel } from "../lib/config";
 import { withBasePath } from "../lib/config";
 
-function BookGrid({ group }: { group: "compact" | "large" }) {
+function BookGrid({ group }: { group: BookGroup }) {
   return (
     <div className="catalog">
       {BOOKS.filter((book) => book.group === group).map((book) => (
@@ -192,6 +192,12 @@ export default function HomePage() {
           <BookGrid group="compact" />
           <h3 className="group-title">Крупные справочники</h3>
           <BookGrid group="large" />
+          <h3 className="group-title">Тематический навигатор</h3>
+          <p className="lead">
+            Новый тематический справочник № 10 по спорам о недвижимости, жилье и земле. Он продаётся
+            отдельно и не входит в комплекты из девяти базовых справочников.
+          </p>
+          <BookGrid group="thematic" />
         </div>
       </section>
 

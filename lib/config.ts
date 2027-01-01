@@ -52,6 +52,7 @@ export const SAMPLE_PDF_PATHS: Record<string, string | null> = {
   "reviews-gpk": withBasePath("/samples/reviews-gpk.pdf"),
   "reviews-apk": withBasePath("/samples/reviews-apk.pdf"),
   "ks-rf": withBasePath("/samples/ks-rf.pdf"),
+  nedvizhimost: withBasePath("/samples/nedvizhimost.pdf"),
 };
 
 export function telegramBotHref(start?: string): string {
