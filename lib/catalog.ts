@@ -299,6 +299,8 @@ export const BOOKS: Book[] = [
 export const TOTAL_BOOKS_COUNT = BOOKS.length;
 export const TOTAL_PAGES = BOOKS.reduce((sum, book) => sum + book.pages, 0);
 export const TOTAL_PAGES_ROUNDED_DOWN = Math.floor(TOTAL_PAGES / 100) * 100;
+export const SEPARATE_15_SUM = BOOKS.reduce((sum, book) => sum + book.price, 0);
+
 export const BASE9_PAGES = BOOKS.filter((b) => b.group !== "thematic").reduce(
   (sum, book) => sum + book.pages,
   0

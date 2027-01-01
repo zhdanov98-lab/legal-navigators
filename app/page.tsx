@@ -1,10 +1,13 @@
+import { BenefitCalculator } from "../components/BenefitCalculator";
 import { BuyLink } from "../components/BuyLink";
+import { StarterCounter } from "../components/StarterCounter";
 import { CoverPreview } from "../components/CoverPreview";
 import { DiscountSprig, HeaderGarland, HeroCorners } from "../components/FestiveDecor";
 import { PriceTag } from "../components/PriceTag";
 import { SampleButton } from "../components/SampleButton";
 import {
   BASE9_PAGES,
+  SEPARATE_15_SUM,
   BOOKS,
   BUNDLES,
   TOTAL_BOOKS_COUNT,
@@ -308,6 +311,132 @@ export default function HomePage() {
                 </p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="full15">
+        <div className="wrap">
+          <h2>Полный комплект: все {TOTAL_BOOKS_COUNT} книг ({totalPagesExact} стр.)</h2>
+          <p className="lead">
+            Все {TOTAL_BOOKS_COUNT} книг по отдельности стоят {formatPrice(SEPARATE_15_SUM)}. Полным комплектом –
+            значительно выгоднее. Актуальность на 01.01.2027. Владельцы полного комплекта выбирают тему следующей
+            книги 2027 года в голосовании в закрытом канале обновлений.
+          </p>
+          <div className="bundles">
+            <article className="bundle-card featured">
+              <span className="hit-badge">Выгодно</span>
+              <div className="meta-row">
+                <span>все {TOTAL_BOOKS_COUNT} книг, {totalPagesExact} стр.</span>
+                <PriceTag regular={formatPrice(SEPARATE_15_SUM)} current="7 990 ₽" />
+              </div>
+              <h3>Полный комплект: все 15 книг (31 211 стр.)</h3>
+              <p>
+                Единовременный доступ ко всем 15 авторским справочникам-навигаторам и бесплатные бонусы к ним.
+                Купили одну книгу – в течение 7 дней можно доплатить только разницу: оплаченная сумма засчитывается полностью.
+              </p>
+              <div className="bundle-actions">
+                <BuyLink start="bundle_all15" />
+              </div>
+            </article>
+            <article className="bundle-card featured">
+              <span className="hit-badge">С обновлениями</span>
+              <div className="meta-row">
+                <span>все {TOTAL_BOOKS_COUNT} книг + обновления на 12 мес.</span>
+                <PriceTag regular={formatPrice(SEPARATE_15_SUM + 2000)} current="9 990 ₽" />
+              </div>
+              <h3>Полный комплект: все 15 книг + обновления на 12 мес.</h3>
+              <p>
+                Все 15 книг и обновлённые редакции, выпускаемые в течение 12 месяцев после покупки, плюс 12 месяцев
+                доступа в закрытый канал обновлений.
+              </p>
+              <div className="bundle-actions">
+                <BuyLink start="bundle_all15_2027" />
+              </div>
+            </article>
+            <article className="bundle-card featured">
+              <span className="hit-badge">Первые 50 покупателей</span>
+              <div className="meta-row">
+                <span>все 15 книг + 12 мес. обновлений + скидка 50% на новые тематические книги 2027 года</span>
+                <PriceTag regular="9 990 ₽" current="6 990 ₽" />
+              </div>
+              <h3>Стартовый комплект 2027</h3>
+              <p>
+                Для первых 50 покупателей полного комплекта: все 15 книг, 12 месяцев обновлений и скидка 50% на все
+                новые тематические книги 2027 года, включая готовящуюся книгу для риелторов.
+              </p>
+              <StarterCounter limit={50} />
+              <div className="bundle-actions">
+                <BuyLink start="bundle_start15" />
+              </div>
+            </article>
+            <article className="bundle-card">
+              <div className="meta-row">
+                <span>до 5 юристов одной организации</span>
+                <PriceTag regular="49 950 ₽" current="19 900 ₽" />
+              </div>
+              <h3>Офисная лицензия (до 5 юристов): все 15 книг + 12 мес. обновлений</h3>
+              <p>
+                Один заказ руководителя – и навигаторами пользуются до 5 юристов одной юридической фирмы или
+                юридического отдела, без передачи третьим лицам.
+              </p>
+              <div className="bundle-actions">
+                <BuyLink start="bundle_office5" />
+              </div>
+            </article>
+          </div>
+
+          <h3 className="group-title" id="calculator">Калькулятор выгоды</h3>
+          <BenefitCalculator
+            books={BOOKS.map((book) => ({
+              id: book.id,
+              number: book.number,
+              shortTitle: book.shortTitle,
+              price: book.price,
+            }))}
+            fullPrice={7990}
+            fullUpdatesPrice={9990}
+          />
+
+          <div className="value-grid mechanics-grid">
+            <article className="value-card">
+              <b>PDF, 2 стр.</b>
+              <h3>🎁 Бесплатный мини-гайд по 3-ФКЗ</h3>
+              <p>
+                Что изменилось с 04.09.2026 и как ссылаться на практику Верховного Суда РФ и Конституционного Суда РФ,
+                плюс обзор всех 15 навигаторов. Можно скачать здесь или получить в Telegram-боте.
+              </p>
+              <div className="hero-actions">
+                <a className="btn btn-line" href={withBasePath("/samples/lead-magnet-2027.pdf")}>
+                  Скачать мини-гайд (PDF)
+                </a>
+                <a className="btn btn-ghost" href={telegramBotHref("lead_magnet")} rel="noopener noreferrer">
+                  Получить в боте
+                </a>
+              </div>
+            </article>
+            <article className="value-card">
+              <b>−10%</b>
+              <h3>🤝 Приведи коллегу</h3>
+              <p>
+                Персональная ссылка – в главном меню бота. Коллега получает скидку 10% на первый заказ (скидки не
+                суммируются – применяется самая выгодная). После оплаты его заказа Вы выбираете награду: +1 любая
+                недостающая книга бесплатно или +3 месяца доступа в канал обновлений.
+              </p>
+              <div className="hero-actions">
+                <a className="btn btn-line" href={telegramBotHref()} rel="noopener noreferrer">
+                  Открыть бота
+                </a>
+              </div>
+            </article>
+            <article className="value-card">
+              <b>7 дней</b>
+              <h3>⬆️ Апгрейд с зачётом 100% цены первой книги</h3>
+              <p>
+                После оплаты любой книги бот присылает персональную кнопку «Доплатить разницу и забрать все 15 книг».
+                Предложение действует 7 дней, доплата равна цене полного комплекта за вычетом оплаченной суммы.
+              </p>
+            </article>
           </div>
         </div>
       </section>
