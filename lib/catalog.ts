@@ -146,7 +146,7 @@ export const BOOKS: Book[] = [
     bonus:
       "В подарок: 3 месяца доступа в закрытый канал обновлений «Правовые навигаторы – Обновления» и мини-гайд по 3-ФКЗ с готовыми абзацами для исков и жалоб.",
     sampleFileHint: "public/samples/reviews-gpk.pdf",
-    telegramStart: "book_reviews_gpk",
+    telegramStart: "book_gpk",
     cover: withBasePath("/covers/reviews-gpk.png"),
   },
   {
@@ -165,7 +165,7 @@ export const BOOKS: Book[] = [
     bonus:
       "В подарок: 3 месяца доступа в закрытый канал обновлений «Правовые навигаторы – Обновления» и мини-гайд по 3-ФКЗ с готовыми абзацами для исков и жалоб.",
     sampleFileHint: "public/samples/reviews-apk.pdf",
-    telegramStart: "book_reviews_apk",
+    telegramStart: "book_apk",
     cover: withBasePath("/covers/reviews-apk.png"),
   },
   {
@@ -307,7 +307,7 @@ export const BASE9_PAGES = BOOKS.filter((b) => b.group !== "thematic").reduce(
 export const BUNDLES = [
   {
     id: "mini",
-    telegramStart: "bundles",
+    telegramStart: "bundle_mini",
     title: "Мини-наборы по специализации",
     priceLabel: "1 390 – 2 090 ₽",
     regularPriceLabel: "1 990 – 2 990 ₽",
