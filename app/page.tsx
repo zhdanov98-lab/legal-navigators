@@ -7,6 +7,9 @@ import { PriceTag } from "../components/PriceTag";
 import { SampleButton } from "../components/SampleButton";
 import {
   BASE9_PAGES,
+  FULL15_BOOKS,
+  FULL15_BOOKS_COUNT,
+  FULL15_PAGES,
   SEPARATE_15_SUM,
   BOOKS,
   BUNDLES,
@@ -62,6 +65,7 @@ export default function HomePage() {
   const totalPagesRounded = TOTAL_PAGES_ROUNDED_DOWN.toLocaleString("ru-RU");
   const totalPagesExact = TOTAL_PAGES.toLocaleString("ru-RU");
   const base9PagesExact = BASE9_PAGES.toLocaleString("ru-RU");
+  const full15PagesExact = FULL15_PAGES.toLocaleString("ru-RU");
 
   return (
     <main>
@@ -248,7 +252,7 @@ export default function HomePage() {
           </div>
           <p className="lead">
             {TOTAL_BOOKS_COUNT} основных составных произведений собственного создания общим объёмом{" "}
-            {totalPagesExact} страниц (9 базовых сборников судебной практики и 6 тематических навигаторов на 01.01.2027).
+            {totalPagesExact} страниц (9 базовых сборников судебной практики и 7 тематических изданий на 01.01.2027).
             Каждый файл – авторский электронный правовой навигатор в формате PDF.
           </p>
           <h3 className="group-title">Компактные базовые справочники</h3>
@@ -257,9 +261,9 @@ export default function HomePage() {
           <BookGrid group="large" />
           <h3 className="group-title">Тематические навигаторы (актуальность на 01.01.2027)</h3>
           <p className="lead">
-            Шесть тематических справочников: № 10 Недвижимость, жильё и земля; № 11 ГПК РФ и № 12 АПК РФ
+            Семь тематических изданий: № 10 Недвижимость, жильё и земля; № 11 ГПК РФ и № 12 АПК РФ
             с постатейными разъяснениями; № 13 Банкротство и субсидиарная ответственность; № 14 Налоги;
-            № 15 Исполнительное производство. К каждому приложены бесплатные бонусы (памятки, шаблоны .docx,
+            № 15 Исполнительное производство; № 16 Рекомендации профессионального юриста для риелторов. К каждому приложены бесплатные бонусы (памятки, шаблоны .docx,
             шпаргалки в суд, мини-гайд по 3-ФКЗ и 3 месяца обновлений).
           </p>
           <BookGrid group="thematic" />
@@ -317,9 +321,9 @@ export default function HomePage() {
 
       <section className="section" id="full15">
         <div className="wrap">
-          <h2>Полный комплект: все {TOTAL_BOOKS_COUNT} книг ({totalPagesExact} стр.)</h2>
+          <h2>Полный комплект: все {FULL15_BOOKS_COUNT} книг ({full15PagesExact} стр.)</h2>
           <p className="lead">
-            Все {TOTAL_BOOKS_COUNT} книг по отдельности стоят {formatPrice(SEPARATE_15_SUM)}. Полным комплектом –
+            Все {FULL15_BOOKS_COUNT} книг по отдельности стоят {formatPrice(SEPARATE_15_SUM)}. Полным комплектом –
             значительно выгоднее. Актуальность на 01.01.2027. Владельцы полного комплекта выбирают тему следующей
             книги 2027 года в голосовании в закрытом канале обновлений.
           </p>
@@ -327,10 +331,10 @@ export default function HomePage() {
             <article className="bundle-card featured">
               <span className="hit-badge">Выгодно</span>
               <div className="meta-row">
-                <span>все {TOTAL_BOOKS_COUNT} книг, {totalPagesExact} стр.</span>
+                <span>все {FULL15_BOOKS_COUNT} книг, {full15PagesExact} стр.</span>
                 <PriceTag regular={formatPrice(SEPARATE_15_SUM)} current="7 990 ₽" />
               </div>
-              <h3>Полный комплект: все 15 книг (31 211 стр.)</h3>
+              <h3>Полный комплект: все 15 книг ({full15PagesExact} стр.)</h3>
               <p>
                 Единовременный доступ ко всем 15 авторским справочникам-навигаторам и бесплатные бонусы к ним.
                 Купили одну книгу – в течение 7 дней можно доплатить только разницу: оплаченная сумма засчитывается полностью.
@@ -342,7 +346,7 @@ export default function HomePage() {
             <article className="bundle-card featured">
               <span className="hit-badge">С обновлениями</span>
               <div className="meta-row">
-                <span>все {TOTAL_BOOKS_COUNT} книг + обновления на 12 мес.</span>
+                <span>все {FULL15_BOOKS_COUNT} книг + обновления на 12 мес.</span>
                 <PriceTag regular={formatPrice(SEPARATE_15_SUM + 2000)} current="9 990 ₽" />
               </div>
               <h3>Полный комплект: все 15 книг + обновления на 12 мес.</h3>
@@ -363,7 +367,7 @@ export default function HomePage() {
               <h3>Стартовый комплект 2027</h3>
               <p>
                 Для первых 50 покупателей полного комплекта: все 15 книг, 12 месяцев обновлений и скидка 50% на все
-                новые тематические книги 2027 года, включая готовящуюся книгу для риелторов.
+                новые тематические книги 2027 года, включая книгу для риелторов.
               </p>
               <StarterCounter limit={50} />
               <div className="bundle-actions">
@@ -388,7 +392,7 @@ export default function HomePage() {
 
           <h3 className="group-title" id="calculator">Калькулятор выгоды</h3>
           <BenefitCalculator
-            books={BOOKS.map((book) => ({
+            books={FULL15_BOOKS.map((book) => ({
               id: book.id,
               number: book.number,
               shortTitle: book.shortTitle,

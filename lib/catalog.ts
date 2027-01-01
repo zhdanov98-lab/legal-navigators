@@ -193,7 +193,7 @@ export const BOOKS: Book[] = [
     title:
       "Недвижимость, жильё и земля – Полный интерактивный навигатор (2026–2027)",
     shortTitle: "Недвижимость, жильё и земля",
-    pages: 1502,
+    pages: 1514,
     price: 1140,
     regularPrice: 1630,
     description:
@@ -211,7 +211,7 @@ export const BOOKS: Book[] = [
     title:
       "ГПК РФ с постатейными разъяснениями – Полный интерактивный навигатор (2026–2027)",
     shortTitle: "ГПК РФ с постатейными разъяснениями",
-    pages: 410,
+    pages: 415,
     price: 840,
     regularPrice: 1210,
     description:
@@ -229,7 +229,7 @@ export const BOOKS: Book[] = [
     title:
       "АПК РФ с постатейными разъяснениями – Полный интерактивный навигатор (2026–2027)",
     shortTitle: "АПК РФ с постатейными разъяснениями",
-    pages: 440,
+    pages: 444,
     price: 470,
     regularPrice: 670,
     description:
@@ -247,7 +247,7 @@ export const BOOKS: Book[] = [
     title:
       "Банкротство и субсидиарная ответственность – Полный интерактивный навигатор (2026–2027)",
     shortTitle: "Банкротство и субсидиарная ответственность",
-    pages: 1129,
+    pages: 1135,
     price: 990,
     regularPrice: 1420,
     description:
@@ -283,7 +283,7 @@ export const BOOKS: Book[] = [
     title:
       "Исполнительное производство – Полный интерактивный навигатор (2026–2027)",
     shortTitle: "Исполнительное производство",
-    pages: 613,
+    pages: 618,
     price: 980,
     regularPrice: 1390,
     description:
@@ -294,12 +294,34 @@ export const BOOKS: Book[] = [
     telegramStart: "book_ispolnitelnoe",
     cover: withBasePath("/covers/ispolnitelnoe.png"),
   },
+  {
+    id: "realtors",
+    group: "thematic",
+    number: 16,
+    title:
+      "Рекомендации профессионального юриста для риелторов – Сделки с недвижимостью на реальных примерах (на 01.01.2027)",
+    shortTitle: "Рекомендации профессионального юриста для риелторов",
+    pages: 38,
+    price: 330,
+    regularPrice: 470,
+    description:
+      "Практическое юридическое руководство для риелторов по состоянию на 01.01.2027: 9 тематических разделов, 13 полностью обезличенных реальных кейсов из практики, 4 мастер-чек-листа, 6 защитных формулировок для договоров и 28 проверенных действующих актов Верховного Суда РФ, Высшего Арбитражного Суда РФ и Конституционного Суда РФ. Проверка чистоты сделки, доверенности и электронная регистрация, задаток и расчёты, наследство и семья, банкротство продавца, перепланировки, земельные участки, коммерческая недвижимость и договор риелтора.",
+    bonus:
+      "Бонус в подарок: мини-гайд по 3-ФКЗ + 3 месяца доступа в канал обновлений.",
+    sampleFileHint: "public/samples/realtors.pdf",
+    telegramStart: "book_realtors",
+    cover: withBasePath("/covers/realtors.png"),
+  },
 ];
 
 export const TOTAL_BOOKS_COUNT = BOOKS.length;
 export const TOTAL_PAGES = BOOKS.reduce((sum, book) => sum + book.pages, 0);
 export const TOTAL_PAGES_ROUNDED_DOWN = Math.floor(TOTAL_PAGES / 100) * 100;
-export const SEPARATE_15_SUM = BOOKS.reduce((sum, book) => sum + book.price, 0);
+/** Книги полного комплекта (№ 1–15): книга № 16 для риелторов продаётся отдельно и в комплект не входит. */
+export const FULL15_BOOKS = BOOKS.filter((book) => book.number <= 15);
+export const FULL15_BOOKS_COUNT = FULL15_BOOKS.length;
+export const FULL15_PAGES = FULL15_BOOKS.reduce((sum, book) => sum + book.pages, 0);
+export const SEPARATE_15_SUM = FULL15_BOOKS.reduce((sum, book) => sum + book.price, 0);
 
 export const BASE9_PAGES = BOOKS.filter((b) => b.group !== "thematic").reduce(
   (sum, book) => sum + book.pages,

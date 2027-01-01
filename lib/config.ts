@@ -34,7 +34,7 @@ export const SELLER = {
 export const SITE = {
   title: "Юридические справочники-навигаторы",
   subtitle:
-    "авторские электронные правовые навигаторы А. Ю. Жданова (ст. 1260 ГК РФ, 15 основных составных произведений собственного создания, актуальность по состоянию на 01.01.2027, более 31 200 страниц)",
+    "авторские электронные правовые навигаторы А. Ю. Жданова (ст. 1260 ГК РФ, 16 основных составных произведений собственного создания, актуальность по состоянию на 01.01.2027, более 31 200 страниц)",
   totalPagesLabel: "более 31 200 страниц",
   yearLabel: "2026–2027",
 } as const;
@@ -58,6 +58,7 @@ export const SAMPLE_PDF_PATHS: Record<string, string | null> = {
   bankrotstvo: withBasePath("/samples/bankrotstvo.pdf"),
   nalogi: withBasePath("/samples/nalogi.pdf"),
   ispolnitelnoe: withBasePath("/samples/ispolnitelnoe.pdf"),
+  realtors: withBasePath("/samples/realtors.pdf"),
 };
 
 export function telegramBotHref(start?: string): string {
