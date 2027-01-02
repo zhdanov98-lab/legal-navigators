@@ -14,6 +14,8 @@ import {
   BOOKS,
   BUNDLES,
   TOTAL_BOOKS_COUNT,
+  ALL_BOOKS_COUNT,
+  ALL_PAGES,
   TOTAL_PAGES,
   TOTAL_PAGES_ROUNDED_DOWN,
   formatPages,
@@ -66,6 +68,7 @@ export default function HomePage() {
   const totalPagesExact = TOTAL_PAGES.toLocaleString("ru-RU");
   const base9PagesExact = BASE9_PAGES.toLocaleString("ru-RU");
   const full15PagesExact = FULL15_PAGES.toLocaleString("ru-RU");
+  const allPagesExact = ALL_PAGES.toLocaleString("ru-RU");
 
   return (
     <main>
@@ -96,7 +99,7 @@ export default function HomePage() {
             <div className="hero-actions">
               <BuyLink>Перейти в Telegram-бот</BuyLink>
               <a className="btn btn-ghost" href="#catalog">
-                Смотреть каталог ({TOTAL_BOOKS_COUNT} книг)
+                Смотреть каталог ({ALL_BOOKS_COUNT} книг)
               </a>
             </div>
           </div>
@@ -267,6 +270,19 @@ export default function HomePage() {
             шпаргалки в суд, мини-гайд по 3-ФКЗ и 3 месяца обновлений).
           </p>
           <BookGrid group="thematic" />
+        </div>
+      </section>
+
+      <section className="section" id="special">
+        <div className="wrap">
+          <h2>Спецпроекты / Криминология и аналитика</h2>
+          <p className="lead">
+            Книга № 17 – аналитический спецпроект, который не относится к юридическим справочникам
+            и не входит в юридические комплекты. Она продаётся отдельно через того же Telegram-бота.
+            Всего в каталоге {ALL_BOOKS_COUNT} книг общим объёмом {allPagesExact} страниц
+            ({TOTAL_BOOKS_COUNT} юридических книг и 1 спецпроект). Возрастное ограничение 18+.
+          </p>
+          <BookGrid group="special" />
         </div>
       </section>
 

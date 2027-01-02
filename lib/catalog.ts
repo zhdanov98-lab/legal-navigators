@@ -1,6 +1,6 @@
 import { withBasePath } from "./config";
 
-export type BookGroup = "compact" | "large" | "thematic";
+export type BookGroup = "compact" | "large" | "thematic" | "special";
 
 export type Book = {
   id: string;
@@ -312,10 +312,32 @@ export const BOOKS: Book[] = [
     telegramStart: "book_realtors",
     cover: withBasePath("/covers/realtors.png"),
   },
+  {
+    id: "serial-killers",
+    group: "special",
+    number: 17,
+    title:
+      "1 000 серийных убийц и знаки зодиака: статистика, типология и полный каталог",
+    shortTitle: "1 000 серийных убийц и знаки зодиака",
+    pages: 56,
+    price: 660,
+    regularPrice: 940,
+    description:
+      "Аналитическая монография и справочный каталог открытых данных (56 стр., актуальность на 02.01.2027): статистика распределения 1 000 задокументированных серийных убийц с точной датой рождения по 12 знакам зодиака и 4 стихиям, проверка критерием хи-квадрат, культурно-типологический разбор каждого из 12 знаков и полный каталог всех 1 000 записей из Wikidata и Wikipedia. Астрологический знак не рассматривается как доказанная причина преступного поведения: типологический разбор используется только как культурная модель описания черт характера. Возрастное ограничение 18+.",
+    bonus:
+      "Спецпроект по криминологии и аналитике: продаётся отдельно и не входит в юридические комплекты.",
+    sampleFileHint: "public/samples/serial-killers.pdf",
+    telegramStart: "book_serial_killers",
+    cover: withBasePath("/covers/serial-killers.png"),
+  },
 ];
 
-export const TOTAL_BOOKS_COUNT = BOOKS.length;
-export const TOTAL_PAGES = BOOKS.reduce((sum, book) => sum + book.pages, 0);
+/** Юридические книги № 1–16 (спецпроект № 17 по криминологии в юридические счётчики не входит). */
+export const LEGAL_BOOKS = BOOKS.filter((book) => book.group !== "special");
+export const TOTAL_BOOKS_COUNT = LEGAL_BOOKS.length;
+export const ALL_BOOKS_COUNT = BOOKS.length;
+export const ALL_PAGES = BOOKS.reduce((sum, book) => sum + book.pages, 0);
+export const TOTAL_PAGES = LEGAL_BOOKS.reduce((sum, book) => sum + book.pages, 0);
 export const TOTAL_PAGES_ROUNDED_DOWN = Math.floor(TOTAL_PAGES / 100) * 100;
 /** Книги полного комплекта (№ 1–15): книга № 16 для риелторов продаётся отдельно и в комплект не входит. */
 export const FULL15_BOOKS = BOOKS.filter((book) => book.number <= 15);

@@ -59,6 +59,7 @@ export const SAMPLE_PDF_PATHS: Record<string, string | null> = {
   nalogi: withBasePath("/samples/nalogi.pdf"),
   ispolnitelnoe: withBasePath("/samples/ispolnitelnoe.pdf"),
   realtors: withBasePath("/samples/realtors.pdf"),
+  "serial-killers": withBasePath("/samples/serial-killers.pdf"),
 };
 
 export function telegramBotHref(start?: string): string {
